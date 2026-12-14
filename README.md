@@ -45,7 +45,7 @@ The first batch assigns numbers to selected video posts from oldest to newest. L
 - The optional session stays in the current window until cleared or closed. The app sends it only to `www.patreon.com` for page and metadata requests. It does not inspect your browser, write the session to settings, pass it on the command line or include it in a video tool invocation.
 - Local history in `%LOCALAPPDATA%\CollectionShelf\history` contains collection and post IDs, file paths, sizes and episode assignments. Opting in creates `startup.json` with the last collection ID and options. Uncheck the box to remove that preference.
 - To reset all history, close the app and remove the local settings folder. This also resets Plex numbering. Keep your media in a separate folder.
-- See [Security and issue reports](SECURITY.md) before sharing any diagnostics.
+- See SECURITY before sharing any diagnostics.
 
 ## Compatibility and troubleshooting
 
