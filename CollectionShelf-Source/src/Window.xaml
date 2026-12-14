@@ -1,0 +1,218 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CollectionShelf" Width="1040" Height="794" MinWidth="890" MinHeight="660"
+        WindowStartupLocation="CenterScreen" Background="#F3F6FA" Foreground="#172945"
+        FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Muted" Color="#52677D"/>
+        <SolidColorBrush x:Key="Line" Color="#D8E1EB"/>
+        <SolidColorBrush x:Key="Primary" Color="#086E64"/>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#E9EFF5"/>
+            <Setter Property="Foreground" Value="#172945"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Face" Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Face" Property="Opacity" Value=".83"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Face" Property="Opacity" Value=".68"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Face" Property="Opacity" Value=".5"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Link" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Foreground" Value="{StaticResource Primary}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="9,5"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="10,6"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#172945"/>
+        </Style>
+        <Style x:Key="Panel" TargetType="Border">
+            <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+            <Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="11"/>
+        </Style>
+        <Style x:Key="Input" TargetType="Border" BasedOn="{StaticResource Panel}">
+            <Setter Property="CornerRadius" Value="6"/><Setter Property="Height" Value="38"/>
+            <Style.Triggers><Trigger Property="IsKeyboardFocusWithin" Value="True">
+                <Setter Property="BorderBrush" Value="{StaticResource Primary}"/>
+            </Trigger></Style.Triggers>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Padding" Value="9,5"/><Setter Property="MinHeight" Value="33"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="5,1"/>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource Muted}"/><Setter Property="Background" Value="#F6F8FB"/>
+            <Setter Property="Padding" Value="10,7"/><Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="BorderThickness" Value="0"/><Setter Property="Foreground" Value="#213951"/>
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style TargetType="DataGridRow">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#EDF1F6"/><Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#F3F8FC"/></Trigger>
+                <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#E5F5F2"/></Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="CellText" TargetType="TextBlock">
+            <Setter Property="Margin" Value="10,0"/><Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Setter Property="ToolTip" Value="{Binding Text,RelativeSource={RelativeSource Self}}"/>
+        </Style>
+        <Style x:Key="StatusText" TargetType="TextBlock" BasedOn="{StaticResource CellText}">
+            <Setter Property="FontSize" Value="13"/><Setter Property="Foreground" Value="{StaticResource Muted}"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Status}" Value="Saved"><Setter Property="Foreground" Value="#006B52"/><Setter Property="FontWeight" Value="SemiBold"/></DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Locked"><Setter Property="Foreground" Value="#945220"/></DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="New"><Setter Property="Foreground" Value="#086E64"/><Setter Property="FontWeight" Value="Bold"/></DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="75"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Border Background="#142644">
+            <Grid Margin="26,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image x:Name="Logo" Height="47" Width="47" Margin="0,0,14,0"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock FontSize="23" FontWeight="Bold" Foreground="White">Collection<Run Foreground="#69EDCD">Shelf</Run></TextBlock>
+                        <TextBlock Foreground="#C0CFE1" FontSize="12" Text="Patreon collection manager"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse x:Name="ToolDot" Width="8" Height="8" Fill="#60E7C3" Margin="0,0,9,0"/>
+                    <TextBlock VerticalAlignment="Center" Foreground="#DCE6F3" FontSize="13" x:Name="Tools" Text="Checking video tools"/>
+                    <Button x:Name="Help" Background="#293F5F" Foreground="White" Margin="20,0,0,0" Content="Help"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <Grid Grid.Row="1" Margin="24,18,24,14">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <Border Style="{StaticResource Panel}" Padding="18,13,18,12">
+                <Grid x:Name="Source">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="224"/><ColumnDefinition Width="14"/><ColumnDefinition Width="150"/></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <TextBlock Text="Collection link or ID" FontWeight="SemiBold" Margin="0,0,0,7"/>
+                    <TextBlock Grid.Column="2" FontWeight="SemiBold" Margin="0,0,0,7">Member session <Run Foreground="#66778B" FontWeight="Normal">(optional)</Run></TextBlock>
+                    <Border Grid.Row="1" Style="{StaticResource Input}">
+                        <Grid>
+                            <TextBlock x:Name="Hint" Text="https://www.patreon.com/collection/…" VerticalAlignment="Center" Margin="12,0" Foreground="#77899E" IsHitTestVisible="False"/>
+                            <TextBox x:Name="Link" MaxLength="2048" AutomationProperties.Name="Patreon collection URL or ID"/>
+                        </Grid>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource Input}">
+                        <Grid>
+                            <TextBlock x:Name="SecretHint" Text="session_id" Margin="12,0" VerticalAlignment="Center" Foreground="#77899E" IsHitTestVisible="False"/>
+                            <PasswordBox x:Name="Secret" MaxLength="540" Margin="0,0,32,0" BorderThickness="0" Background="Transparent" Padding="10,6" VerticalContentAlignment="Center" AutomationProperties.Name="Your optional Patreon session ID"/>
+                            <Button x:Name="Clear" HorizontalAlignment="Right" Content="×" ToolTip="Clear session" FontSize="17" Padding="10,0" Style="{StaticResource Link}" AutomationProperties.Name="Clear session"/>
+                        </Grid>
+                    </Border>
+                    <Button Grid.Row="1" Grid.Column="4" x:Name="Scan" Content="Scan collection" Background="{StaticResource Primary}" Foreground="White" IsDefault="True"/>
+                    <CheckBox x:Name="Remember" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,11,0,0" FontSize="12" Content="Check this collection at startup" Foreground="{StaticResource Muted}"/>
+                    <TextBlock Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="3" Margin="0,11,0,0" FontSize="12" Foreground="{StaticResource Muted}" Text="Session stays in memory until cleared or closed."/>
+                </Grid>
+            </Border>
+            <Border Grid.Row="1" Style="{StaticResource Panel}" Margin="0,14,0,14">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="60"/><RowDefinition Height="*"/><RowDefinition Height="40"/></Grid.RowDefinitions>
+                    <DockPanel Margin="17,0,15,0">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Foreground="{StaticResource Muted}" Text="Save" VerticalAlignment="Center" Margin="0,0,9,0" FontSize="13"/>
+                            <ComboBox x:Name="Filter" Width="149" SelectedIndex="0" AutomationProperties.Name="Media type">
+                                <ComboBoxItem Content="All content"/><ComboBoxItem Content="Videos"/><ComboBoxItem Content="Audio"/><ComboBoxItem Content="Images"/><ComboBoxItem Content="Attachments"/><ComboBoxItem Content="Post text"/>
+                            </ComboBox>
+                            <ComboBox x:Name="Quality" Margin="10,0,0,0" Width="137" SelectedIndex="0" AutomationProperties.Name="Video stream quality" ToolTip="Applies to video streams. Direct files keep their original quality.">
+                                <ComboBoxItem Content="Up to 1080p"/><ComboBoxItem Content="Best available"/><ComboBoxItem Content="Up to 720p"/>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+                            <TextBlock x:Name="Title" Text="Collection preview" FontSize="17" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="Counts" Text="Review posts before saving" FontSize="12" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <DataGrid x:Name="Posts" Grid.Row="1" BorderThickness="0" Background="White" GridLinesVisibility="None" AutoGenerateColumns="False" HeadersVisibility="Column" CanUserAddRows="False" IsReadOnly="True" SelectionMode="Single" CanUserReorderColumns="False" RowHeight="40" HorizontalScrollBarVisibility="Disabled" EnableRowVirtualization="True">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Width="48" CanUserSort="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox HorizontalAlignment="Center" Padding="0" IsChecked="{Binding Selected,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding Viewable}" AutomationProperties.Name="{Binding Title}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Post" Binding="{Binding Title}" MinWidth="240" Width="*" ElementStyle="{StaticResource CellText}"/>
+                            <DataGridTextColumn Header="Published" Binding="{Binding Date}" SortMemberPath="Published" Width="128" ElementStyle="{StaticResource CellText}"/>
+                            <DataGridTextColumn Header="Type" Binding="{Binding Kind}" Width="106" ElementStyle="{StaticResource CellText}"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="202" ElementStyle="{StaticResource StatusText}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel x:Name="Empty" Grid.Row="1" VerticalAlignment="Center" Margin="0,29,0,0" IsHitTestVisible="False">
+                        <Image x:Name="EmptyIcon" Width="55" Height="55" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="EmptyHead" Text="Choose a collection" HorizontalAlignment="Center" FontSize="18" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="EmptyText" Text="Paste a collection link above to see its posts and available files." Margin="0,5,0,0" HorizontalAlignment="Center" Foreground="{StaticResource Muted}"/>
+                    </StackPanel>
+                    <Border Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Line}" Padding="9,0">
+                        <DockPanel>
+                            <Button x:Name="Missing" Style="{StaticResource Link}" Content="Select unsaved"/>
+                            <Button x:Name="None" Style="{StaticResource Link}" Content="Clear selection"/>
+                            <Button x:Name="ViewPost" HorizontalAlignment="Right" Style="{StaticResource Link}" Content="Open on Patreon"/>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </Border>
+            <Border Grid.Row="2" Style="{StaticResource Panel}" Padding="17,12">
+                <StackPanel x:Name="Destination">
+                    <DockPanel>
+                        <TextBlock Text="Save to" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                        <Button DockPanel.Dock="Right" x:Name="Open" Content="Open folder" Margin="8,0,0,0"/>
+                        <Button DockPanel.Dock="Right" x:Name="Browse" Content="Browse" Margin="12,0,0,0"/>
+                        <TextBlock x:Name="Folder" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Foreground="{StaticResource Muted}"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,8,0,0">
+                        <CheckBox x:Name="Plex" Content="Plex TV naming" FontWeight="SemiBold" Margin="0,0,16,0"/>
+                        <TextBlock x:Name="LayoutHint" Foreground="{StaticResource Muted}" VerticalAlignment="Center" FontSize="13" Text="Group files by collection and post."/>
+                        <DockPanel x:Name="PlexOptions" Visibility="Collapsed">
+                            <Border DockPanel.Dock="Right" Width="55" Style="{StaticResource Input}" Height="32"><TextBox x:Name="Season" Text="1" MaxLength="2" AutomationProperties.Name="Season number"/></Border>
+                            <TextBlock DockPanel.Dock="Right" Text="Season" Margin="15,0,8,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Show" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <Border Style="{StaticResource Input}" Height="32"><TextBox x:Name="Show" MaxLength="48" AutomationProperties.Name="Show title"/></Border>
+                        </DockPanel>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+        <Border Grid.Row="2" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Background="White" Padding="24,14">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" x:Name="Download" Background="{StaticResource Primary}" Foreground="White" Content="Download selected" Padding="20,11" MinWidth="190" Margin="18,0,0,0"/>
+                <Button DockPanel.Dock="Right" x:Name="Stop" Content="Cancel" Visibility="Collapsed" Margin="12,0,0,0"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="Message" Text="Ready to scan" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="Detail" Foreground="{StaticResource Muted}" Text="Only accessible posts are eligible. Existing files are preserved." TextTrimming="CharacterEllipsis" FontSize="12" Margin="0,3,0,0"/>
+                    <ProgressBar x:Name="Progress" Visibility="Collapsed" Height="4" BorderThickness="0" Foreground="{StaticResource Primary}" Background="#DAEAE8" Margin="0,7,0,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>
