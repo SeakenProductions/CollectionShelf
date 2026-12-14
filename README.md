@@ -1,7 +1,7 @@
 # CollectionShelf
 A Windows desktop app for saving accessible posts from a Patreon collection. Paste a collection link, review the post list and save the files you choose. Each collection has its own download history.
 
-![CollectionShelf showing a fictional photography collection with selectable posts, a locked audio post and a video quality menu](docs/preview.png)
+<img width="1024" height="750" alt="preview" src="https://github.com/user-attachments/assets/4beaf966-48c6-4763-8e9e-4ef1c7be131c" />
 
 *The screenshot uses fictional posts. CollectionShelf is an independent project with no affiliation with Patreon or Plex.*
 
