@@ -82,4 +82,4 @@ Remove-Item Env:\SHELF_TEST_CLIP
 
 This test supplies the generated clip through a simulated HLS transport and verifies that the app produces a playable MP4 with audio. Live Patreon requests and third-party services are outside the offline test suite.
 
-For repository setup and release packaging, see (docs/RELEASING.md).
+For repository setup and release packaging, see RELEASING.
